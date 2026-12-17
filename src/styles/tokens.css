@@ -1,0 +1,3 @@
+:root{--bg:#010101;--surface:#111;--text:#fff;--muted:#a3a3a3;--line:#2a2a2a;--accent:#E3FC02;--on-accent:#010101;
+--head:'Boldonse',system-ui;--body:'DM Sans',sans-serif;--pad:clamp(20px,5vw,72px);--radius:14px;color-scheme:dark}
+:root[data-theme=light]{--bg:#f5f2e9;--surface:#e9e5d8;--text:#121210;--muted:#57564f;--line:#cfcabb;color-scheme:light}

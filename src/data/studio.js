@@ -1,7 +1,7 @@
 export const studio = {
   name: 'AURA Tattoo',
   blurb: 'Custom tattoos in Sattur, designed around your story.',
-  phone: '+91 98765 43210', // CONFIRM: looks like a sample number
+  phone: '+91 82480 84902', // CONFIRM: looks like a sample number
   email: '', // add once verified
   address: 'Aura_Tattoo_Studio, N.P MALIGAI, 40/5, Main Rd, Near ST COURIER, Padanthal, Sattur, Tamil Nadu 626203, India',
   hours: [['Monday – Saturday', '9 AM – 8 PM'], ['Sunday', '9 AM – 6 PM']],

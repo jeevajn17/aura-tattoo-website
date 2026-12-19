@@ -1,7 +1,8 @@
+import { media } from './media';
 // price: '' shows "Price on consultation". image: e.g. '/images/tattoos/realism.jpg'
 // duration and size are typical ranges: confirm with the artist.
 const t = (slug, name, description, duration, placements, size) =>
-  ({ slug, name, description, duration, placements, size, price: '', image: '' });
+  ({ slug, name, description, duration, placements, size, price: '', image: media.styles[slug] || '', hero: media.hero[slug] });
 export const tattoos = [
   t('realism', 'Realism', 'Lifelike portraits and objects built with soft shading and depth.', '3–6 hours', 'Forearm, upper arm, thigh', '10–20 cm'),
   t('traditional', 'Traditional', 'Bold outlines and solid colour that stay readable for years.', '2–4 hours', 'Arm, calf, chest', '8–15 cm'),

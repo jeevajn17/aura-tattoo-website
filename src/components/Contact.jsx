@@ -30,7 +30,7 @@ export default function Contact() {
       <div className="two">
         <div className="panel"><h3>Contact AURA Tattoo</h3>
           <p><a href={tel}>{studio.phone}</a></p>
-          {/* <p>{studio.email ? <a href={`mailto:${studio.email}`}>{studio.email}</a> : 'Email address being confirmed'}</p> */}
+          {studio.email && <p><a href={`mailto:${studio.email}`}>{studio.email}</a></p>}
           <p>{studio.address}</p>
           {studio.hours.map(([d, h]) => <p key={d}>{d}: {h}</p>)}
           <a className="btn" href={wa()} target="_blank" rel="noreferrer">Chat on WhatsApp</a></div>

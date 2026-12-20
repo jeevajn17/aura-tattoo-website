@@ -13,11 +13,12 @@ Run: `npm install`, then `npm run dev`. Build: `npm run build`.
 4. Owner reads enquiries in Table Editor, and images in Storage > references.
 5. Add spam protection (for example a CAPTCHA) before launch: the public can insert.
 
-## Reviews and owner page setup
-1. Supabase SQL editor: run `supabase/reviews.sql`. Create your owner user (Authentication > Users), turn off public sign-ups, then insert that user's id into `owners` (see the SQL comment).
-2. Cloudflare Turnstile: create a widget for localhost and your Vercel domains. Put the site key in `VITE_TURNSTILE_SITE_KEY` (.env and Vercel).
-3. Deploy the function: `supabase login`, `supabase link --project-ref <ref>`, `supabase secrets set TURNSTILE_SECRET=<secret key>`, `supabase functions deploy submit-review`.
-4. Owner page: `/owner` (not in the menu).
+## Google Reviews setup
+The Reviews section reads your real Google rating and reviews through `api/google-reviews.js` (a Vercel serverless function).
+1. Find your Place ID with Google's Place ID Finder and put it in `googlePlaceId` in `src/data/studio.js`.
+2. Google Cloud Console: create a project, enable **Places API (New)**, attach billing, create an API key restricted to that API.
+3. Vercel > Project > Settings > Environment Variables: add `GOOGLE_MAPS_API_KEY` and `GOOGLE_PLACE_ID` (server-side, no `VITE_` prefix). Redeploy.
+4. Google returns at most 5 reviews, chosen by Google. `npm run dev` does not run the function, so locally you see the fallback; use `npx vercel dev` or a Preview deployment to see live data.
 
 ## Replacing media
 All photo and video paths are in `src/data/media.js`. Optimised files live in `public/media/`. Originals in `public/images/Tattoo gallery/` are untouched.

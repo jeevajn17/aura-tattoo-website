@@ -1,21 +1,16 @@
-import { supabase } from './enquiry';
+import { studio } from '../data/studio';
 
-export const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
-export const reviewsReady = Boolean(supabase && siteKey);
+const query = encodeURIComponent(`AURA Tattoo ${studio.address}`);
+const search = `https://www.google.com/maps/search/?api=1&query=${query}`;
+export const links = {
+  listing: studio.googleListingUrl || (studio.googlePlaceId ? `https://www.google.com/maps/place/?q=place_id:${studio.googlePlaceId}` : search),
+  write: studio.googlePlaceId ? `https://search.google.com/local/writereview?placeid=${studio.googlePlaceId}` : search,
+};
 
-export async function loadReviews() {
-  if (!supabase) return [];
-  const { data, error } = await supabase.from('reviews').select('id,name,rating,body,created_at').eq('hidden', false).order('created_at', { ascending: false }).limit(30);
-  if (error) throw error;
-  return data;
-}
-
-export async function sendReview(payload) {
-  const { data, error } = await supabase.functions.invoke('submit-review', { body: payload });
-  if (error) {
-    let msg = 'Your review was not sent. Please try again.';
-    try { msg = (await error.context.json()).error || msg; } catch {}
-    throw new Error(msg);
-  }
-  return data;
+export async function loadGoogleReviews() {
+  const r = await fetch('/api/google-reviews');
+  if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) throw new Error('unavailable');
+  const d = await r.json();
+  if (!d.configured || d.error) throw new Error('unavailable');
+  return d;
 }

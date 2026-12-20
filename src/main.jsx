@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Detail from './pages/Detail';
+import Owner from './pages/Owner';
 import Art from './components/Art';
 import { tattoos } from './data/tattoos';
 import './styles/tokens.css';
@@ -14,5 +15,5 @@ const Full = () => <section className="detail"><h1>Gallery</h1><div className="g
 createRoot(document.getElementById('root')).render(
   <BrowserRouter><Layout><Routes>
     <Route path="/" element={<Home />} /><Route path="/tattoos/:slug" element={<Detail />} />
-    <Route path="/gallery" element={<Full />} /><Route path="*" element={<Home />} />
+    <Route path="/owner" element={<Owner />} /><Route path="/gallery" element={<Full />} /><Route path="*" element={<Home />} />
   </Routes></Layout></BrowserRouter>);

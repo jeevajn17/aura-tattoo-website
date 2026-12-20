@@ -44,3 +44,8 @@ footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap
 .pin{position:static}.window{overflow-x:auto;scroll-snap-type:x mandatory}.track>a{scroll-snap-align:start}.process ol{grid-template-columns:1fr}
 input,select,textarea{scroll-margin-bottom:90px}#contact{padding-bottom:96px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.line{overflow-x:auto}}
+.rv-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.rv-track::-webkit-scrollbar{display:none}
+.rv-card{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;background:var(--surface);padding:24px;border-radius:var(--radius);display:grid;gap:8px;align-content:start}
+.stars{color:var(--accent);letter-spacing:2px}.rv-nav{display:flex;gap:8px;margin:20px 0}.rv-form{margin-top:32px;max-width:720px}.rv-stars{display:flex;gap:6px;margin-top:4px}.trap{position:absolute;left:-9999px;width:1px;height:1px}
+.owner-list{display:grid;gap:16px;margin-top:20px}
+@media(max-width:899px){.rv-card{flex-basis:85%}}

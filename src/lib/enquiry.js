@@ -56,5 +56,5 @@ if (error) {
   throw error;
 }  
 
-  return data;
+  return { success: true };
 }

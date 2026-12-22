@@ -1,20 +1,62 @@
+
 import { createClient } from '@supabase/supabase-js';
-const { VITE_SUPABASE_URL: url, VITE_SUPABASE_ANON_KEY: key } = import.meta.env;
+
+const url = import.meta.env.VITE_SUPABASE_URL?.trim();
+
+// Support both the new Publishable key and the old Anon key
+const key =
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim() ||
+  import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
+
 console.log('Supabase Environment Check:', {
   urlLoaded: Boolean(url),
   keyLoaded: Boolean(key),
 });
-export const supabase = url && key ? createClient(url, key) : null;
 
-export async function sendEnquiry(fields, file, onStage) {
+export const supabase =
+  url && key ? createClient(url, key) : null;
+
+export async function sendEnquiry(fields, file, onStage = () => {}) {
+  if (!supabase) {
+    throw new Error('Supabase URL or Publishable Key is missing.');
+  }
+
   let image_path = null;
+
+  // Upload reference image if provided
   if (file) {
     onStage('Uploading image…');
-    image_path = `${crypto.randomUUID()}.${file.type.split('/')[1]}`;
-    const { error } = await supabase.storage.from('references').upload(image_path, file);
-    if (error) throw error;
+
+    const extension = file.name.split('.').pop()?.toLowerCase() || 'jpg';
+    image_path = `${crypto.randomUUID()}.${extension}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from('references')
+      .upload(image_path, file, {
+        contentType: file.type,
+        upsert: false,
+      });
+
+    if (uploadError) {
+      throw uploadError;
+    }
   }
+
+  // Save enquiry details
   onStage('Sending enquiry…');
-  const { error } = await supabase.from('enquiries').insert({ ...fields, image_path });
-  if (error) throw error;
+
+  const { data, error } = await supabase
+    .from('enquiries')
+    .insert({
+      ...fields,
+      image_path,
+    })
+    .select('id')
+    .single();
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
 }

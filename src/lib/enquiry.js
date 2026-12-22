@@ -45,18 +45,16 @@ export async function sendEnquiry(fields, file, onStage = () => {}) {
   // Save enquiry details
   onStage('Sending enquiry…');
 
-  const { data, error } = await supabase
-    .from('enquiries')
-    .insert({
-      ...fields,
-      image_path,
-    })
-    .select('id')
-    .single();
+const { error } = await supabase
+  .from('enquiries')
+  .insert({
+    ...fields,
+    image_path,
+  });
 
-  if (error) {
-    throw error;
-  }
+if (error) {
+  throw error;
+}  
 
   return data;
 }

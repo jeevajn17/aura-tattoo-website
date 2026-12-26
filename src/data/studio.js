@@ -2,7 +2,7 @@ import { media } from './media';
 export const studio = {
   name: 'AURA Tattoo',
   blurb: 'Custom tattoos in Sattur, designed around your story.',
-  phone: '+91 82480 84902',
+  phone: '+91 72002 74902',
   email: '', // add once verified
   address: 'Vjgroomingspot, First Floor, Muniyasamy Kovil, near Madurai Bustand Road, opposite ST Courier, Sattur, Tamil Nadu 626203',
   hours: [['Monday – Saturday', '9 AM – 8 PM'], ['Sunday', '9 AM – 6 PM']],

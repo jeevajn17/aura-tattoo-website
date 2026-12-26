@@ -16,14 +16,15 @@ console.log('Supabase Environment Check:', {
 export const supabase =
   url && key ? createClient(url, key) : null;
 
+
 export async function sendEnquiry(fields, file, onStage = () => {}) {
   if (!supabase) {
     throw new Error('Supabase URL or Publishable Key is missing.');
   }
 
   let image_path = null;
+  let image_url = null;
 
-  // Upload reference image if provided
   if (file) {
     onStage('Uploading image…');
 
@@ -37,24 +38,31 @@ export async function sendEnquiry(fields, file, onStage = () => {}) {
         upsert: false,
       });
 
-    if (uploadError) {
-      throw uploadError;
-    }
+    if (uploadError) throw uploadError;
+
+    const { data: signedData, error: signedError } = await supabase.storage
+      .from('references')
+      .createSignedUrl(image_path, 60 * 60 * 24 * 7);
+
+    if (signedError) throw signedError;
+
+    image_url = signedData.signedUrl;
   }
 
-  // Save enquiry details
   onStage('Sending enquiry…');
 
-const { error } = await supabase
-  .from('enquiries')
-  .insert({
-    ...fields,
-    image_path,
-  });
+  const { error } = await supabase
+    .from('enquiries')
+    .insert({
+      ...fields,
+      image_path,
+    });
 
-if (error) {
-  throw error;
-}  
+  if (error) throw error;
 
-  return { success: true };
+  return {
+    success: true,
+    image_url,
+  };
 }
+

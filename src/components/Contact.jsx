@@ -13,15 +13,58 @@ export default function Contact() {
     if (!['image/jpeg','image/png','image/webp'].includes(f.type) || f.size > 5 * 1024 * 1024) return setStatus('Choose a JPG, PNG or WebP image under 5 MB.');
     setStatus(''); setFile(f);
   };
-  const submit = async e => {
-    e.preventDefault();
-    const form = e.target;
-    if (!supabase) return setStatus('Online enquiries are not set up yet. Nothing was sent. Please message us on WhatsApp.');
-    setBusy(true);
-    try { await sendEnquiry(Object.fromEntries(new FormData(form)), file, setStatus); form.reset(); setFile(null); setStatus('Enquiry sent. We will contact you.'); }
-    catch { setStatus('Your enquiry was not sent. Check your connection and try again, or use WhatsApp.'); }
+const submit = async e => {
+  e.preventDefault();
+
+  const form = e.target;
+
+  if (busy) return;
+
+  if (!supabase) {
+    setStatus('Online enquiries are not set up yet. Please message us on WhatsApp.');
+    return;
+  }
+
+  setBusy(true);
+
+  try {
+    const fields = Object.fromEntries(new FormData(form));
+
+    const result = await sendEnquiry(fields, file, setStatus);
+
+    const message = `
+Hello AURA Tattoo Studio!
+
+Name: ${fields.name}
+Phone: ${fields.phone}
+Email: ${fields.email}
+Tattoo Style: ${fields.style}
+Placement: ${fields.placement}
+Size: ${fields.size}
+
+Tattoo Idea:
+${fields.idea}
+
+Reference Image: ${result.image_url || 'Not provided'}
+`;
+
+    const whatsappUrl = `${wa()}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappUrl, '_blank');
+
+    form.reset();
+    setFile(null);
+
+    setStatus('Enquiry sent! Please send your WhatsApp message.');
+
+  } catch (error) {
+    console.error('Enquiry error:', error);
+    setStatus('Your enquiry was not sent. Please try again.');
+
+  } finally {
     setBusy(false);
-  };
+  }
+};
   const field = (label, name, props) => <label>{label}<input name={name} required maxLength="100" {...props} /></label>;
   const q = encodeURIComponent(studio.address);
   return (

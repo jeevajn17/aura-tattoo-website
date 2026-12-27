@@ -30,7 +30,6 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: 'Unauthorized' });
     }
 
-    // Get saved refresh token from Supabase
     const dbResponse = await fetch(
       `${SUPABASE_URL}/rest/v1/google_oauth_tokens?id=eq.1&select=refresh_token`,
       {
@@ -49,7 +48,6 @@ export default async function handler(req, res) {
       });
     }
 
-    // Generate Google access token
     const tokenResponse = await fetch(
       'https://oauth2.googleapis.com/token',
       {
@@ -75,9 +73,9 @@ export default async function handler(req, res) {
       });
     }
 
-    // Retrieve Google Business Profile accounts
-    const accountsResponse = await fetch(
-      'https://mybusinessaccountmanagement.googleapis.com/v1/accounts',
+    // Retrieve accessible Google Business locations
+    const locationsResponse = await fetch(
+      'https://mybusinessbusinessinformation.googleapis.com/v1/accounts/-/locations?readMask=name,title,storefrontAddress,websiteUri,phoneNumbers&pageSize=100',
       {
         headers: {
           Authorization: `Bearer ${tokenData.access_token}`
@@ -85,27 +83,29 @@ export default async function handler(req, res) {
       }
     );
 
-    const accountsData = await accountsResponse.json();
+    const locationsData = await locationsResponse.json();
 
-    if (!accountsResponse.ok) {
-      return res.status(accountsResponse.status).json({
-        error: 'Could not retrieve Google Business accounts',
-        details: accountsData.error?.message
+    if (!locationsResponse.ok) {
+      return res.status(locationsResponse.status).json({
+        error: 'Could not retrieve Google Business locations',
+        details: locationsData.error?.message
       });
     }
 
     return res.status(200).json({
       success: true,
-      accounts: (accountsData.accounts || []).map(account => ({
-        name: account.name,
-        accountName: account.accountName,
-        type: account.type
+      locations: (locationsData.locations || []).map(location => ({
+        name: location.name,
+        title: location.title,
+        address: location.storefrontAddress,
+        websiteUri: location.websiteUri,
+        phoneNumbers: location.phoneNumbers
       }))
     });
 
   } catch {
     return res.status(500).json({
-      error: 'Google account retrieval failed'
+      error: 'Google Business location retrieval failed'
     });
   }
 }

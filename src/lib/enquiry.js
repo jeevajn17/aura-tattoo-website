@@ -56,5 +56,22 @@ if (error) {
   throw error;
 }  
 
-  return { success: true };
+  let image_url = null;
+
+if (image_path) {
+  const { data, error: urlError } = await supabase.storage
+    .from('references')
+    .createSignedUrl(image_path, 60 * 60 * 24 * 7);
+
+  if (urlError) {
+    throw urlError;
+  }
+
+  image_url = data?.signedUrl || null;
+}
+
+return {
+  success: true,
+  image_url,
+};
 }

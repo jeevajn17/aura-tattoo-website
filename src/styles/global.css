@@ -492,6 +492,9 @@ footer a{display:block;margin:4px 0}
 }
 
 @media(max-width:480px){
+    #contact iframe {
+  height: 280px;
+}
 
   .rv-heading{
     flex-direction:column;

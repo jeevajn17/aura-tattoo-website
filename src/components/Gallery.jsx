@@ -9,7 +9,8 @@ export default function Gallery() {
     const mq = matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
     const update = () => {
       const w = wrap.current, t = track.current;
-      if (!mq.matches) { w.style.height = ''; t.style.transform = ''; return; }
+if (!w || !t) return;
+if (!mq.matches) {w.style.height = ''; t.style.transform = ''; return; }
       const dist = t.scrollWidth - t.parentElement.clientWidth;
       w.style.height = `${dist + innerHeight}px`;
       t.style.transform = `translateX(${-Math.min(Math.max(-w.getBoundingClientRect().top, 0), dist)}px)`;

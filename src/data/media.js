@@ -10,7 +10,7 @@ export const media = {
     realism: M + 'style-realism.jpg',
     traditional: M + 'style-traditional.jpg',
     minimalist: neutral.studio, watercolor: neutral.process, 'fine-line': neutral.detail,
-    geometric: neutral.god, sketch: neutral.process, blackwork: neutral.detail,
+    geometric: M + 'neutral-god.jpg', sketch:  M + 'neutral-text.png', blackwork: M + 'neutral-lion.jpg',
   },
   // Hero video cards (Hero only). Cards alternate image, video, image, video.
   hero: {

@@ -4,12 +4,12 @@ export const studio = {
   blurb: 'Custom tattoos in Sattur, designed around your story.',
   phone: '+91 72002 74902',
   email: '', // add once verified
-  address: 'Vjgroomingspot, First Floor, Muniyasamy Kovil, near Madurai Bustand Road, opposite ST Courier, Sattur, Tamil Nadu 626203',
+  address: 'Aura Tattoo Studio, Muniyasamy Kovil, Madurai Bypass Road, opposite ST Courier, Sattur, Tamil Nadu 626203',
   hours: [['Monday – Saturday', '9 AM – 8 PM'], ['Sunday', '9 AM – 6 PM']],
   instagram: 'https://www.instagram.com/aura_tattoo_official/',
   // PLACEHOLDER: add your Google Place ID (from Google's Place ID Finder). Leave '' until you have it.
-  googlePlaceId: '',
-  googleListingUrl: '', // optional: exact Google Maps link to your listing
+  googlePlaceId: 'ChIJJ1_L0IzLBjsRYBBHPrg6Z9M',
+  googleListingUrl: 'https://share.google/RKpU2nnGNHZtgN9lr', // optional: exact Google Maps link to your listing
   facebook: '', // icon link appears when filled
 };
 export const artist = {

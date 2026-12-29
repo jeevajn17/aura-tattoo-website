@@ -92,6 +92,13 @@ Reference Image: ${result.image_url || 'Not provided'}
         </form>
       </div>
       <iframe title="Studio location map" loading="lazy" src={`https://www.google.com/maps?q=${q}&output=embed`} />
-      <a className="btn" href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noreferrer">Get directions</a>
+      <a
+  className="btn"
+  href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(studio.name)}&destination_place_id=${studio.googlePlaceId}`}
+  target="_blank"
+  rel="noreferrer"
+>
+  Get directions
+</a>
     </section>);
 }

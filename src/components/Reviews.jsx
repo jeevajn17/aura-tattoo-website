@@ -25,8 +25,8 @@ export default function Reviews() {
 
   useEffect(() => {
     loadGoogleReviews()
-      .then(setG)
-      .catch(() => setG(null))
+.then(setG)
+.catch(() => setG(null))
       .finally(() => setDone(true));
   }, []);
 
@@ -41,6 +41,7 @@ export default function Reviews() {
     if (!card) return;
 
     const gap = 20;
+
     track.current.scrollBy({
       left: direction * (card.offsetWidth + gap),
       behavior: 'smooth',
@@ -78,6 +79,7 @@ export default function Reviews() {
           </div>
         </div>
 
+        {/* GOOGLE RATING */}
         {g?.rating != null && (
           <div className="rv-summary">
             <strong>{g.rating.toFixed(1)}</strong>
@@ -86,6 +88,9 @@ export default function Reviews() {
           </div>
         )}
 
+     
+
+        {/* REVIEW CARDS */}
         {reviews.length > 0 ? (
           <div
             className="rv-track"
@@ -94,7 +99,10 @@ export default function Reviews() {
             aria-label="Customer Google reviews"
           >
             {reviews.map((r, i) => (
-              <article className="rv-card" key={`${r.name}-${i}`}>
+              <article
+                className="rv-card"
+                key={`${r.name}-${i}`}
+              >
 
                 <div className="rv-card-top">
                   <span className="rv-quote">“</span>
@@ -104,6 +112,7 @@ export default function Reviews() {
                 <p className="rv-text">{r.text}</p>
 
                 <div className="rv-reviewer">
+
                   <div className="rv-avatar">
                     {r.name?.charAt(0)?.toUpperCase() || 'G'}
                   </div>
@@ -129,8 +138,8 @@ export default function Reviews() {
                   </div>
 
                   <span className="rv-google">G</span>
-                </div>
 
+                </div>
               </article>
             ))}
           </div>
